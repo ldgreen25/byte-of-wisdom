@@ -204,7 +204,7 @@ COURSES.forEach(c=>{c.qs.forEach(q=>{q.p=q.p||1});c.total=c.qs.reduce((t,q)=>t+q
 const ROLE_NAMES=["Direct Support Professional (DSP)","Program Coordinator","Documentation Coordinator","Human Resources Generalist","Office Support","Executive Director","Program Director","Program Coordinator Specialist","Assistant Program Director"];
 function defaultRoles(){const all=COURSES.map(c=>c.id);const r={};ROLE_NAMES.forEach(n=>r[n]=n==="Human Resources Generalist"?[]:n==="Office Support"?["conf","sir","emer"]:all.slice());return r}
 const slideSrc=(c,i)=>c.deck?`slides/${c.deck}-${String(i+1).padStart(2,"0")}.jpg`:null;
-const thumb=(c,cls)=>c.deck?`<img class="${cls}" src="${slideSrc(c,0)}" alt="">`:`<div class="${cls} ph"><span>${esc(c.short)}</span></div>`;
+const thumb=(c,cls)=>c.deck?`<img class="${cls}" src="slides/thumb-${c.deck}.jpg" alt="">`:`<div class="${cls} ph"><span>${esc(c.short)}</span></div>`;
 
 // dates
 const today=new Date(); today.setHours(0,0,0,0);
@@ -321,9 +321,9 @@ function renderList(){
   app.querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>go({name:"cert",cid:b.dataset.cert,sid:who}));
 }
 
-// Read-aloud: the browser's own voice reads each slide, one sentence at a time.
+// Read-aloud: recorded narration where there is one, otherwise the browser's own voice, one sentence at a time.
 const canSpeak=("speechSynthesis" in window);
-let soundOn=canSpeak; try{if(localStorage.getItem("ll-sound")==="off")soundOn=false}catch(e){}
+let soundOn=true; try{if(localStorage.getItem("ll-sound")==="off")soundOn=false}catch(e){}
 let speechRun=0, speaking=false;
 // Make slide text sound natural when read aloud.
 const KEEP_CAPS = /^(PPE|HCBS|DBHDS|ISP|CHRIS|DSP|DSPS|QDDP|EPA|COVID|RSV|AED|CPR|RCA|ID|US|DD|IDD|HIPAA|OK|IT|POC|ADA|CDC|DMAS)$/;
@@ -357,7 +357,17 @@ let chosenVoice=null;
 function pickVoice(){if(chosenVoice)return chosenVoice;
   const v=speechSynthesis.getVoices().filter(x=>/^en(-|_)/i.test(x.lang)&&rankVoice(x)<99).sort((a,b)=>rankVoice(a)-rankVoice(b)||a.name.localeCompare(b.name));
   return chosenVoice=v[0]||null}
-function stopSpeech(){speechRun++;speaking=false;if(canSpeak)speechSynthesis.cancel()}
+// Recorded narration (one natural voice on every phone and computer). Slides without one use the device's voice.
+const RECORDED=new Set(["conf-01", "conf-02", "conf-03", "conf-04", "conf-05", "conf-06", "conf-07", "conf-08", "conf-09", "conf-10", "doc-01", "doc-02", "doc-03", "doc-04", "doc-05", "doc-06", "doc-07", "doc-08", "doc-09", "doc-10", "emer-01", "emer-02", "emer-03", "emer-04", "emer-05", "emer-06", "emer-07", "emer-08", "emer-09", "emer-10", "emer-11", "emer-12", "emer-13", "emer-14", "emer-15", "emer-16", "emer-17", "emer-18", "emer-19", "emer-20", "emer-21", "emer-22", "emer-23", "hcbs-01", "hcbs-02", "hcbs-03", "hcbs-04", "hcbs-05", "hcbs-06", "hcbs-07", "hcbs-08", "hcbs-09", "hcbs-10", "hcbs-11", "hcbs-12", "hcbs-13", "hr-01", "hr-02", "hr-03", "hr-04", "hr-05", "hr-06", "hr-07", "hr-08", "hr-09", "hr-10", "hr-11", "hr-12", "ic-01", "ic-02", "ic-03", "ic-04", "ic-05", "ic-06", "ic-07", "ic-08", "ic-09", "ic-10", "ic-11", "ic-12", "pc-01", "pc-02", "pc-03", "pc-04", "pc-05", "pc-06", "pc-07", "pc-08", "pc-09", "pc-10", "sir-01", "sir-02", "sir-03", "sir-04", "sir-05", "sir-06", "sir-07", "sir-08", "sir-09", "sir-10", "sir-11", "sir-12", "sir-13", "sir-14", "welcome-01", "welcome-02", "welcome-03", "welcome-04", "welcome-05", "welcome-06", "welcome-07", "welcome-08", "welcome-09", "welcome-10", "welcome-11", "welcome-12", "welcome-13", "welcome-14"]);
+const player=new Audio();player.preload="auto";
+function stopSpeech(){speechRun++;speaking=false;if(canSpeak)speechSynthesis.cancel();player.pause()}
+function speakSlide(c,i){const text=c.nar&&c.nar[i],name=c.deck&&`${c.deck}-${String(i+1).padStart(2,"0")}`;
+  if(!name||!RECORDED.has(name))return speakText(text);
+  stopSpeech();if(!soundOn||!text)return;const run=speechRun;let over=false;
+  const end=(fallBack)=>{if(over||run!==speechRun)return;over=true;if(fallBack&&canSpeak)speakText(text);else speaking=false};
+  speaking=true;player.onended=()=>end(false);player.onerror=()=>end(true);player.src=`audio/${name}.mp3`;
+  const p=player.play();if(p&&p.catch)p.catch(()=>end(true));
+  setTimeout(()=>end(false),8000+text.split(/\s+/).length*700)}
 function speakText(text){stopSpeech();if(!soundOn||!text||!canSpeak)return;const run=speechRun,voice=pickVoice();
   text=speakable(text);const parts=text.match(/[^.!?]+[.!?]+["')\]]*|\S[^.!?]*$/g)||[text];speaking=true;let i=0;
   const next=()=>{if(run!==speechRun)return;if(i>=parts.length){speaking=false;return}
@@ -390,7 +400,7 @@ function renderCourse(){
   function paint(){
     if(c.slides){const i=Math.min(c.slides-1,Math.floor(view.pos/c.minutes*c.slides));
     if(i!==shown){$("slide").src=slideSrc(c,i);$("slide").alt=`${c.title}, slide ${i+1}`;shown=i;
-      const L=c.links&&c.links[i];const v=$("vlink");if(L){v.href=L.url;v.textContent="▶ "+L.label;v.hidden=false;if(playing){playing=false;stopTimer();stopSpeech()}}else{v.hidden=true;if(playing)speakText(c.nar&&c.nar[i])}}
+      const L=c.links&&c.links[i];const v=$("vlink");if(L){v.href=L.url;v.textContent="▶ "+L.label;v.hidden=false;if(playing){playing=false;stopTimer();stopSpeech()}}else{v.hidden=true;if(playing)speakSlide(c,i)}}
     $("part").textContent=`Slide ${i+1} of ${c.slides}`;} else $("part").textContent="Lesson";
     $("seen").style.width=(Math.min(r.watched,c.minutes)/c.minutes*100)+"%";$("pos").style.width=(view.pos/c.minutes*100)+"%";
     $("time").textContent=mmss(view.pos)+" / "+mmss(c.minutes);$("w").textContent=mmss(Math.min(r.watched,c.minutes));
@@ -405,12 +415,12 @@ function renderCourse(){
     if(view.pos>r.watched)r.watched=view.pos;
     if(view.pos>=c.minutes){playing=false;stopTimer();if(!c.about)toast("Lesson complete. The test is unlocked.")}
     save();paint();}
-  $("play").onclick=()=>{playing=!playing;if(playing){if(view.pos>=c.minutes)view.pos=0;timer=timer||setInterval(tick,250);paint();if(c.slides)speakText(c.nar&&c.nar[shown])}else{stopTimer();stopSpeech();paint()}};
+  $("play").onclick=()=>{playing=!playing;if(playing){if(view.pos>=c.minutes)view.pos=0;timer=timer||setInterval(tick,250);paint();if(c.slides)speakSlide(c,shown)}else{stopTimer();stopSpeech();paint()}};
   const snd=$("sound");if(snd)snd.onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("ll-sound",soundOn?"on":"off")}catch(e){}
-    snd.setAttribute("aria-pressed",soundOn);snd.textContent=soundOn?"🔊 Sound on":"🔇 Sound off";if(soundOn&&playing)speakText(c.nar&&c.nar[shown]);else stopSpeech()};
+    snd.setAttribute("aria-pressed",soundOn);snd.textContent=soundOn?"🔊 Sound on":"🔇 Sound off";if(soundOn&&playing)speakSlide(c,shown);else stopSpeech()};
   $("track").onclick=e=>{const rc=e.currentTarget.getBoundingClientRect();const want=(e.clientX-rc.left)/rc.width*c.minutes;
     if(want>r.watched+0.01){toast("You can't skip ahead. Keep going to continue.");return}
-    view.pos=Math.max(0,want);paint();if(playing)speakText(c.nar&&c.nar[shown])};
+    view.pos=Math.max(0,want);paint();if(playing)speakSlide(c,shown)};
   $("skip").onclick=()=>{playing=false;stopTimer();stopSpeech();r.watched=c.minutes;view.pos=c.minutes-0.01;save();paint();toast("Demo: lesson marked complete. The test is unlocked.")};
   $("back").onclick=()=>go({name:"list"});
   if(c.about)$("done").onclick=()=>{stopTimer();stopSpeech();S.welcomed=S.welcomed||{};S.welcomed[who]=true;save();go({name:"list"})};
