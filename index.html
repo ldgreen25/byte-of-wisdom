@@ -1,281 +1,299 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Byte of Wisdom | Simple Technology. Smarter Business.</title>
-  <meta name="description" content="Custom digital solutions for small businesses — customer assistants, workflow apps, and business automation.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#ffffff;
-      --band:#f4f6f9;
-      --text:#13233a;
-      --muted:#55606e;
-      --line:#dde2ea;
-      --navy:#13233a;
-      --navy-2:#1d3352;
-      --accent:#9a7b3f;
-      --accent-dark:#7a6030;
-      --radius:8px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-    body{
-      margin:0;
-      font-family:"Public Sans",Arial,Helvetica,sans-serif;
-      color:var(--text);
-      background:var(--bg);
-      line-height:1.6;
-      font-size:1.0625rem;
-    }
-    a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-    .wrap{width:min(1120px,92%);margin:auto}
-
-    /* Header */
-    header{
-      position:sticky;top:0;z-index:20;
-      background:rgba(255,255,255,.96);
-      border-bottom:1px solid var(--line);
-    }
-    nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;color:var(--text);text-decoration:none}
-    .brand span{color:var(--accent)}
-    .navlinks{display:flex;align-items:center;gap:28px}
-    .navlinks a{color:var(--text);text-decoration:none;font-size:.95rem;font-weight:500}
-    .navlinks>a:not(.btn):hover{color:var(--accent-dark)}
-    .navlinks a.btn{color:#fff}
-
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;
-      padding:11px 20px;border-radius:var(--radius);text-decoration:none;font-weight:600;font-size:.98rem;
-      background:var(--navy);color:#fff;border:1px solid var(--navy);cursor:pointer;
-    }
-    .btn:hover{background:var(--navy-2);border-color:var(--navy-2)}
-    .btn.secondary{background:#fff;color:var(--text);border:1px solid #b9c1cc}
-    .btn.secondary:hover{border-color:var(--text)}
-
-    h1,h2,h3{line-height:1.15;margin:0 0 16px;font-weight:700}
-    h1{font-size:clamp(2.5rem,5.4vw,4rem);letter-spacing:-.03em}
-    h2{font-size:clamp(1.8rem,3.2vw,2.5rem);letter-spacing:-.02em}
-    h3{font-size:1.2rem;letter-spacing:-.005em}
-
-    .label{display:block;font-size:.95rem;font-weight:600;color:var(--accent-dark);margin-bottom:12px}
-
-    /* Hero */
-    .hero{padding:88px 0 80px}
-    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-    .hero p{font-size:1.2rem;color:var(--muted);max-width:600px;margin:0 0 32px}
-    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-
-    .mock{
-      background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-      box-shadow:0 1px 2px rgba(19,35,58,.06),0 12px 32px rgba(19,35,58,.08);
-      overflow:hidden
-    }
-    .mock-top{
-      display:flex;align-items:center;gap:10px;padding:14px 18px;
-      background:var(--navy);color:#fff;font-weight:600;font-size:.95rem
-    }
-    .mock-top .status{width:8px;height:8px;border-radius:50%;background:#5fc28a}
-    .mock-body{padding:18px}
-    .bubble{padding:11px 14px;border-radius:6px;margin:8px 0;max-width:86%;font-size:.94rem;line-height:1.5}
-    .bubble.user{margin-left:auto;background:var(--navy-2);color:#fff}
-    .bubble.bot{background:var(--band);color:var(--text)}
-
-    section{padding:88px 0}
-    .section-head{max-width:700px;margin-bottom:44px}
-    .section-head p,.service p,.contact p{color:var(--muted)}
-
-    /* Solutions */
-    #solutions{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-    .service{border-top:2px solid var(--navy);padding-top:22px}
-    .service p{margin:0}
-
-    /* Product */
-    .product{
-      display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
-      background:var(--navy);color:#fff;padding:48px;border-radius:var(--radius)
-    }
-    .product .label{color:#d2b97f}
-    .product p{color:#c4ccd8}
-    .feature-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
-    .feature-list li{padding-left:22px;position:relative;color:#e6eaf1}
-    .feature-list li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:#d2b97f}
-    .demo{background:#fff;color:var(--text);border-radius:var(--radius);padding:30px}
-    .demo p{color:var(--muted);margin:0 0 22px}
-
-    /* Process */
-    .process{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:step}
-    .step{counter-increment:step;padding:0 20px 0 0;border-top:2px solid var(--line);position:relative;padding-top:30px}
-    .step::before{
-      content:counter(step);position:absolute;top:-15px;left:0;
-      width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;
-      font-size:.85rem;font-weight:700;display:grid;place-items:center
-    }
-    .step strong{display:block;margin-bottom:6px;font-size:1.08rem}
-    .step span{color:var(--muted)}
-
-    /* Contact */
-    .contact-wrap{padding-top:0}
-    .contact{
-      border:1px solid var(--line);border-radius:var(--radius);padding:48px;
-      display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center
-    }
-    .contact-box{background:var(--band);padding:28px;border-radius:var(--radius);border-left:3px solid var(--accent)}
-    .contact-box strong{font-size:1.08rem}
-    .contact-box a{color:var(--navy);font-weight:700;text-underline-offset:3px}
-    .contact-box a:hover{color:var(--accent-dark)}
-
-    footer{padding:32px 0 44px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
-
-    @media (max-width:860px){
-      .hero-grid,.product,.contact{grid-template-columns:1fr}
-      .grid3{grid-template-columns:1fr;gap:28px}
-      .process{grid-template-columns:1fr;gap:28px}
-      .step{border-top:0;border-left:2px solid var(--line);padding:0 0 0 30px;margin-left:14px}
-      .step::before{top:-2px;left:-15px}
-      .navlinks a:not(.btn){display:none}
-      .hero{padding-top:56px}
-      section{padding:64px 0}
-    }
-    @media (max-width:560px){
-      .contact,.product{padding:26px}
-      .btn{width:100%}
-      .cta-row{width:100%}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byte of Wisdom</title>
+<meta name="description" content="Byte of Wisdom builds simple apps for small businesses in Hampton Roads: time clocks and payroll exports, staff training, and customer Q&A assistants, with ongoing support for one flat monthly fee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken, capable, local; one person who builds and supports your tools.
+   IDEA: an open toolbox; each tool a working screen laid out on one shared shelf.
+   PICTURE: three live-looking app screens (time clock, training, customer Q&A) in the first screen.
+   COLOUR and TYPE: deep sea ground, sky and white, signal pink for the one action; Hanken Grotesk light display.
+   LAYOUT: three horizontal strips on one axis: toolbox (tallest), what each tool does, working together. */
+:root{color-scheme:dark;--sea:#0a2540;--sea2:#0f2f52;--sea3:#16406b;--sky:#8fd3ff;--pink:#ff5c8a;--white:#fff;--soft:#c9d8e8;--line:rgba(143,211,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--sea);color:var(--white);font:17px/1.6 "Hanken Grotesk",Arial,Helvetica,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(32px,4.4vw,48px);letter-spacing:-.02em}
+h3{font-weight:600;font-size:21px;line-height:1.25}
+.wrap{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--pink);color:var(--sea);font-weight:700;text-decoration:none}
+.btn:hover{background:#ff7ea2}
+.ghost{background:transparent;color:var(--white);border:1px solid var(--line)}
+.ghost:hover{background:var(--sea2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:rgba(10,37,64,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.mark{width:30px;height:30px}
+nav{display:flex;align-items:center;gap:26px}
+nav a{color:var(--soft);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--white)}
+nav .btn{min-height:42px;padding:0 18px;color:var(--sea)}
+@media (max-width:760px){nav a:not(.btn){display:none}}
+</style>
 <header>
   <div class="wrap">
-    <nav>
-      <a class="brand" href="#">Byte <span>of</span> Wisdom</a>
-      <div class="navlinks">
-        <a href="#solutions">Solutions</a>
-        <a href="#product">Featured Product</a>
-        <a href="#process">How We Work</a>
-        <a class="btn" href="mailto:latrice@byteofwisdom.com?subject=Book%20a%20demo%3A%20Customer%20Q%26A%20Assistant&amp;body=Hi%20Latrice%2C%0A%0AI%27d%20like%20to%20book%20a%20demo%20of%20the%20Customer%20Q%26A%20Assistant.%0A%0ABusiness%20name%3A%0AWebsite%3A%0ABest%20days%20and%20times%20to%20meet%3A%0A%0AThanks%21">Book a Demo</a>
-      </div>
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="11" width="26" height="17" rx="4" fill="#8fd3ff"/><rect x="3" y="11" width="26" height="5" rx="2" fill="#ff5c8a"/><path d="M11 11V7.5A2.5 2.5 0 0 1 13.5 5h5A2.5 2.5 0 0 1 21 7.5V11" fill="none" stroke="#8fd3ff" stroke-width="2.4"/><rect x="13" y="14" width="6" height="4" rx="1" fill="#0a2540"/></svg>
+      Byte of Wisdom
+    </a>
+    <nav aria-label="Main">
+      <a href="#tools">Tools</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="label">Built for small business</span>
-        <h1>Simple technology.<br>Smarter business.</h1>
-        <p>Byte of Wisdom creates practical digital solutions that help small businesses answer customers faster, organize work better, and automate repetitive tasks.</p>
-        <div class="cta-row">
-          <a class="btn" href="mailto:latrice@byteofwisdom.com?subject=Book%20a%20demo%3A%20Customer%20Q%26A%20Assistant&amp;body=Hi%20Latrice%2C%0A%0AI%27d%20like%20to%20book%20a%20demo%20of%20the%20Customer%20Q%26A%20Assistant.%0A%0ABusiness%20name%3A%0AWebsite%3A%0ABest%20days%20and%20times%20to%20meet%3A%0A%0AThanks%21">Book a Demo</a>
-          <a class="btn secondary" href="#product">See Our Featured Product</a>
-        </div>
-      </div>
-      <div class="mock" aria-label="Example conversation with the Customer Q&amp;A Assistant">
-        <div class="mock-top"><span class="status" aria-hidden="true"></span>Customer Q&amp;A Assistant</div>
-        <div class="mock-body">
-          <div class="bubble bot">Hi! Ask me anything about renting with us.</div>
-          <div class="bubble user">How much is the application fee?</div>
-          <div class="bubble bot">It's $47 per adult applicant and is non-refundable. Every adult 18 or older completes their own application.</div>
-          <div class="bubble user">Can I bring my dog?</div>
-          <div class="bubble bot">Pets are screened through PetScreening. It's $20 for the first pet and $15 for the second, and service and support animals are free.</div>
-        </div>
-      </div>
+<style>
+.hero{padding:clamp(44px,6vw,88px) 0 clamp(40px,5vw,72px);background:radial-gradient(1100px 520px at 75% 110%,var(--sea3),transparent 70%)}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:end}
+.hero h1{font-weight:300;font-size:clamp(40px,6vw,76px);letter-spacing:-.035em}
+@media (max-width:900px){.top{grid-template-columns:1fr;gap:0}}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:60ch;margin:22px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.shelf{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.screen{background:var(--white);color:var(--sea);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 28px 60px -24px rgba(0,0,0,.65)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#eaf6ff;font-weight:700;font-size:15px}
+.bar small{font-weight:500;color:#4b6584;font-size:13px}
+.body{padding:18px}
+.hi{font-size:15px;color:#4b6584;margin:0}
+.who{font-size:22px;font-weight:600;margin:2px 0 14px}
+.punch{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--pink);color:var(--sea);font:700 18px "Hanken Grotesk",sans-serif;cursor:pointer}
+.punch.on{background:var(--sea);color:var(--white)}
+.rows{list-style:none;margin:14px 0 0;padding:0;font-size:15px}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #e3ebf3}
+.rows b{white-space:nowrap}
+.course{padding:10px 0;border-top:1px solid #e3ebf3;font-size:15px}
+.course:first-of-type{border-top:0;padding-top:0}
+.course div{display:flex;justify-content:space-between;gap:10px}
+.course span{color:#4b6584;white-space:nowrap}
+.meter{height:8px;border-radius:9px;background:#e3ebf3;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sea3);border-radius:9px}
+.meter i.done{background:#2f9e74}
+.due{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#fff0f4;font-size:14px;font-weight:600}
+.bub{padding:10px 13px;border-radius:14px;margin:0 0 9px;font-size:15px;line-height:1.45;max-width:88%}
+.bub.q{margin-left:auto;background:var(--sea);color:var(--white);border-bottom-right-radius:4px}
+.bub.a{background:#eaf6ff;border-bottom-left-radius:4px}
+.ask{display:flex;gap:8px;margin-top:12px;padding:10px 12px;border:1px solid #cfdceb;border-radius:12px;color:#7a8ea6;font-size:15px}
+.cap{display:block;margin-top:10px;padding-inline:4px;font-size:14px;color:var(--soft)}
+.note{margin:18px 0 0;font-size:14px;color:var(--soft)}
+@media (max-width:900px){
+  .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
+  .shelf>figure{flex:0 0 min(84%,360px);scroll-snap-align:start}
+}
+figure{margin:0}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="top">
+    <h1>Simple apps that take the busywork off a small business.</h1>
+    <div>
+    <p class="lede">I build easy-to-use tools for small businesses in Hampton Roads: time clocks that feed payroll, staff training with due-date tracking, and website assistants that answer customer questions. Then I keep them running, so you never have to call a big IT company.</p>
+    <div class="ctas">
+      <a class="btn" href="#contact">Tell me what’s slowing you down</a>
+      <a class="btn ghost" href="#tools">See the tools</a>
     </div>
-  </section>
-
-  <section id="solutions">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="label">What we build</span>
-        <h2>Technology that solves a real business problem.</h2>
-        <p>We focus on useful, affordable systems instead of unnecessary complexity.</p>
-      </div>
-      <div class="grid3">
-        <div class="service">
-          <h3>Customer Assistants</h3>
-          <p>Branded website assistants that answer common customer questions using information approved by your business.</p>
-        </div>
-        <div class="service">
-          <h3>Custom Business Apps</h3>
-          <p>Simple tools for jobs, customers, invoices, payments, records, and other everyday workflows.</p>
-        </div>
-        <div class="service">
-          <h3>Workflow Automation</h3>
-          <p>Reduce repetitive manual work by connecting the steps your business already performs every day.</p>
-        </div>
-      </div>
     </div>
-  </section>
+    </div>
 
-  <section id="product">
-    <div class="wrap">
-      <div class="product">
-        <div>
-          <span class="label">Featured product</span>
-          <h2>Customer Q&amp;A Assistant</h2>
-          <p>Give customers a faster way to get answers without making them search through your website or call for every routine question.</p>
-          <ul class="feature-list">
-            <li>Custom branded for your business</li>
-            <li>Uses your approved questions and answers</li>
-            <li>Mobile-friendly and website-ready</li>
-            <li>Built to reduce repetitive customer inquiries</li>
-          </ul>
-        </div>
-        <div class="demo">
-          <h3>See a working example</h3>
-          <p>Our current rental-assistant demonstration shows how the same core product can be customized for a specific industry and business.</p>
-          <div class="cta-row">
-            <a class="btn" href="https://ldgreen25.github.io/rental-qa-assistant/" target="_blank" rel="noopener">Try the Live Demo</a>
-            <a class="btn secondary" href="mailto:latrice@byteofwisdom.com?subject=Book%20a%20demo%3A%20Customer%20Q%26A%20Assistant&amp;body=Hi%20Latrice%2C%0A%0AI%27d%20like%20to%20book%20a%20demo%20of%20the%20Customer%20Q%26A%20Assistant.%0A%0ABusiness%20name%3A%0AWebsite%3A%0ABest%20days%20and%20times%20to%20meet%3A%0A%0AThanks%21">Book a Demo</a>
+    <div class="shelf" aria-label="Sample screens from Byte of Wisdom tools">
+      <figure>
+        <div class="screen">
+          <div class="bar">Time clock <small>Thursday</small></div>
+          <div class="body">
+            <p class="hi">Good morning,</p>
+            <p class="who">Tasha M.</p>
+            <button class="punch" id="punch" type="button">Clock in</button>
+            <ul class="rows">
+              <li>Today’s shift <b>8:00 AM – 4:00 PM</b></li>
+              <li>Hours this week <b id="hrs">31.5 hrs</b></li>
+              <li>Pay period closes <b>Friday</b></li>
+            </ul>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+        <figcaption class="cap">Staff clock in from their phone. Hours go straight into your payroll export.</figcaption>
+      </figure>
 
-  <section id="process">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="label">Our approach</span>
-        <h2>From business problem to working solution.</h2>
-      </div>
-      <ol class="process">
-        <li class="step"><strong>Discover</strong><span>Understand the problem.</span></li>
-        <li class="step"><strong>Build</strong><span>Create the solution.</span></li>
-        <li class="step"><strong>Prove</strong><span>Test it in real use.</span></li>
-        <li class="step"><strong>Demonstrate</strong><span>Show the result.</span></li>
-        <li class="step"><strong>Pilot &amp; Scale</strong><span>Launch, learn, expand.</span></li>
-      </ol>
-    </div>
-  </section>
+      <figure>
+        <div class="screen">
+          <div class="bar">My training <small>3 courses</small></div>
+          <div class="body">
+            <div class="course"><div>CPR and first aid renewal <span>Due Jan 12</span></div><div class="meter"><i style="width:40%"></i></div></div>
+            <div class="course"><div>Medication administration <span>75%</span></div><div class="meter"><i style="width:75%"></i></div></div>
+            <div class="course"><div>HIPAA basics <span>Complete</span></div><div class="meter"><i class="done" style="width:100%"></i></div></div>
+            <p class="due">2 staff have training due this month</p>
+          </div>
+        </div>
+        <figcaption class="cap">Courses, quizzes and certificates in one place, with reminders before anything expires.</figcaption>
+      </figure>
 
-  <section class="contact-wrap">
-    <div class="wrap">
-      <div class="contact">
-        <div>
-          <span class="label">Have a repetitive business problem?</span>
-          <h2>There may be a simpler way to handle it.</h2>
-          <p>Tell us what your team or customers repeatedly have to do. We’ll look for a practical way to simplify it.</p>
+      <figure>
+        <div class="screen">
+          <div class="bar">Ask us anything <small>Online</small></div>
+          <div class="body">
+            <p class="bub q">How much is the application fee?</p>
+            <p class="bub a">It’s $47 per adult applicant. Everyone 18 or older fills out their own application.</p>
+            <p class="bub q">Can I bring my dog?</p>
+            <p class="bub a">Yes. Pets are screened first, and service animals are always free.</p>
+            <div class="ask" aria-hidden="true">Type your question…</div>
+          </div>
         </div>
-        <div class="contact-box">
-          <strong>Start a conversation</strong>
-          <p>Email Byte of Wisdom to discuss your business and what you want to improve.</p>
-          <a href="mailto:latrice@byteofwisdom.com">latrice@byteofwisdom.com</a>
-        </div>
+        <figcaption class="cap">A branded assistant on your website that answers with the info you approved.</figcaption>
+      </figure>
+    </div>
+    <p class="note">Sample screens with made-up names.</p>
+  </div>
+</section>
+
+<style>
+.strip{padding:clamp(56px,7vw,104px) 0;border-top:1px solid var(--line)}
+.intro{color:var(--soft);max-width:62ch;margin:16px 0 0}
+.tools{margin-top:44px}
+.tool{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+.tool:last-child{border-bottom:1px solid var(--line)}
+.tool p{margin:0;color:var(--soft)}
+.tool .for{font-size:15px}
+.tool .for strong{display:block;color:var(--sky);font-weight:600;margin-bottom:4px}
+.tool a{font-weight:600}
+.tool h3 em{display:block;font-style:normal;font-weight:400;font-size:16px;color:var(--soft);margin-top:6px}
+@media (max-width:820px){.tool{grid-template-columns:1fr;gap:12px}}
+</style>
+<section class="strip" id="tools">
+  <div class="wrap">
+    <h2>The tools</h2>
+    <p class="intro">Each one was built for a real local business. I set it up with your name, your rules and your people, and you can change everyday settings yourself.</p>
+    <div class="tools">
+      <article class="tool">
+        <h3>Time clock and payroll<em>Clock in, track hours, export to payroll</em></h3>
+        <p>Staff clock in and out from any phone. You see who’s working, approve hours, and send a clean file to your payroll company instead of retyping timesheets.</p>
+        <p class="for"><strong>Good for</strong>Home care and group home providers, cleaning crews, any team that works shifts.</p>
+      </article>
+      <article class="tool">
+        <h3>Staff training<em>Courses, quizzes, certificates, due dates</em></h3>
+        <p>Put your required trainings online with slides, narration and quizzes. Staff finish them on their own time, certificates are saved, and you get reminders before anyone falls out of compliance.</p>
+        <p class="for"><strong>Good for</strong>Licensed providers who have to prove staff training to an inspector.</p>
+      </article>
+      <article class="tool">
+        <h3>Customer Q&amp;A assistant<em>Answers routine questions on your website</em></h3>
+        <p>Customers type a question and get your approved answer right away, any time of day. Fewer repeat calls and emails for you.</p>
+        <p class="for"><strong>Good for</strong>Property managers, offices and shops that answer the same questions every day.<br><a href="https://ldgreen25.github.io/rental-qa-assistant/" target="_blank" rel="noopener">Try the rental demo</a></p>
+      </article>
+      <article class="tool">
+        <h3>Something else<em>Built around your problem</em></h3>
+        <p>Intake forms, scheduling, tracking spreadsheets that outgrew themselves. If your team repeats the same task every week, there’s usually a simpler way, and I’ll tell you honestly if an off-the-shelf app would serve you better.</p>
+        <p class="for"><strong>Good for</strong>Owners who know something is wasting time but aren’t sure what the fix looks like.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:18px;border-top:2px solid var(--sky)}
+.steps li::before{content:counter(s);display:block;font-weight:300;font-size:44px;line-height:1;color:var(--sky);margin-bottom:12px}
+.steps strong{display:block;font-size:19px;margin-bottom:6px}
+.steps span{color:var(--soft)}
+.price{margin-top:52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:30px;border-radius:18px;background:var(--sea2)}
+.price p{margin:0;color:var(--soft)}
+.price h3{margin-bottom:8px}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}.price{grid-template-columns:1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="strip" id="how">
+  <div class="wrap">
+    <h2>How we work together</h2>
+    <ol class="steps">
+      <li><strong>Talk it through</strong><span>A call about what eats up your team’s time and what you’ve already tried.</span></li>
+      <li><strong>Set it up</strong><span>I build the tool with your name, your rules and your real information.</span></li>
+      <li><strong>Try it</strong><span>A few staff use it first. I fix what’s confusing before everyone switches.</span></li>
+      <li><strong>Keep it running</strong><span>Hosting, updates and support continue every month. You call or email me directly.</span></li>
+    </ol>
+    <div class="price">
+      <div>
+        <h3>Straightforward pricing</h3>
+        <p>One setup fee to build it for your business, then a flat monthly fee that covers hosting and support time. No per-user charges.</p>
+      </div>
+      <div>
+        <h3>You stay in control</h3>
+        <p>Schedules, deadlines, staff lists and answers are settings you can change yourself. You only need me for new features.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about p{color:var(--soft);margin:0 0 16px;max-width:62ch}
+.about p:first-child{color:var(--white);font-size:20px}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+</style>
+<section class="strip" id="about">
+  <div class="wrap about">
+    <h2>Hi, I’m Latrice.</h2>
+    <div>
+      <p>I’m a business analyst based in Newport News, Virginia, and Byte of Wisdom is my small IT studio.</p>
+      <p>My day job is turning messy processes into clear reports and systems. Byte of Wisdom brings that same work to small businesses that can’t afford a full IT department but still deserve tools that fit the way they really work.</p>
+      <p>You work with me from the first call to the last fix. No ticket queue, no sales team.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--sky);color:var(--sea);padding:clamp(56px,7vw,104px) 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:end}
+.contact p{margin:16px 0 0;max-width:56ch;font-size:19px}
+.contact .btn{background:var(--sea);color:var(--white)}
+.contact .btn:hover{background:var(--sea3)}
+.mail{display:block;margin-top:12px;font-weight:700;font-size:18px;color:var(--sea);overflow-wrap:anywhere}
+footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:820px){.contact .wrap{grid-template-columns:1fr;align-items:start}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>What does your team do over and over every week?</h2>
+      <p>Send me a few lines about your business and the task that’s slowing you down. I’ll get back to you with an honest idea of what would help.</p>
+    </div>
+    <div>
+      <a class="btn" href="mailto:latrice@byteofwisdom.com?subject=Question%20for%20Byte%20of%20Wisdom&amp;body=Hi%20Latrice%2C%0A%0ABusiness%20name%3A%0AWhat%20I%27d%20like%20help%20with%3A%0ABest%20way%20to%20reach%20me%3A%0A%0AThanks%21">Email Latrice</a>
+      <a class="mail" href="mailto:latrice@byteofwisdom.com">latrice@byteofwisdom.com</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Byte of Wisdom. All rights reserved.</div>
+  <div class="wrap">
+    <span>© 2026 Byte of Wisdom, a DBA of Love Journey, LLC. Newport News, Virginia.</span>
+    <a href="https://app.byteofwisdom.com">Client sign in</a>
+  </div>
 </footer>
+
+<script>
+{
+  const b=document.getElementById('punch');
+  b.addEventListener('click',()=>{
+    const on=b.classList.toggle('on');
+    b.textContent=on?'Clocked in at 7:58 AM':'Clock in';
+  });
+}
+</script>
 </body>
 </html>
